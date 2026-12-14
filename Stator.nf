@@ -21,7 +21,8 @@ process makeData {
     path "*.png" optional true
     path "*PCAcoords.csv", emit: PCAembeddings
     path "*UMAPcoords.csv", emit: UMAPembeddings
-    
+    path "*cellIDs.csv"
+
 
     script:
     """

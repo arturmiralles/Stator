@@ -95,7 +95,10 @@ if args.dataType=='agnostic':
     sc.pp.subsample(scObj, fraction=1.) #Shufle full cluster so that any selection is randomised. 
 
     scObj[:nCells].write('unbinarised_cell_data.h5ad')
-    
+
+    # Cell IDs of the training rows, in training-data order, so outputs can be mapped back to the raw data.
+    pd.DataFrame({'cell_id': scObj.obs_names[:nCells], 'original_row': scObj.obs['index'].values[:nCells]}).to_csv('trainingData_' + '{:0>5}'.format(nCells) + 'Cells_'+'{:0>4}'.format(nGenes) + 'Genes_cellIDs.csv', index=False)
+
     scObjBin = scObj.copy()
     scObjBin.X = (scObjBin.X>0)*1
 
@@ -216,7 +219,11 @@ elif args.dataType=='expression':
 
     print('Saving unbinarised expression of selected cells...')
     scObj[:nCells].write('unbinarised_cell_data.h5ad')
-    
+
+    print('Saving cell IDs of selected cells...')
+    # Cell IDs of the training rows, in training-data order, so outputs can be mapped back to the raw data.
+    pd.DataFrame({'cell_id': scObj.obs_names[:nCells], 'original_row': scObj.obs['index'].values[:nCells]}).to_csv('trainingData_' + '{:0>5}'.format(nCells) + 'Cells_'+'{:0>4}'.format(nGenes) + 'Genes_cellIDs.csv', index=False)
+
     print('Binarising data...')
     scObjBin = scObj.copy()
     scObjBin.X = (scObjBin.X>0)*1
@@ -241,7 +248,3 @@ elif args.dataType=='expression':
 else:
     print('ERROR: invalid dataType, choose agnostic or expression mode.')
     sys.exit()
-
-
-
-
